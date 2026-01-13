@@ -1,0 +1,129 @@
+============================================================
+PART 1: DATA EXPLORATION
+============================================================
+
+ Accounts Dataset: 1415 records
+   Columns: ['account_sfid', 'account_name', 'account_created_date', 'account_country', 'account_industry']
+
+ Support Cases Dataset: 10000 records
+   Columns: ['case_sfid', 'account_sfid', 'case_number', 'case_contact_name', 'case_product', 'case_status', 'case_resolution', 'case_details', 'case_closure', 'case_priority', 'case_severity', 'case_reason', 'case_type', 'case_category', 'case_created_date', 'case_closed_date']
+
+ Data Quality:
+   - Cases without linked account: 1593 (15.9%)
+   - Cases without close date: 942
+
+============================================================
+PART 2: DATA PROCESSING WITH SQL
+============================================================
+
+ Joined dataset: 10000 records
+
+📈 Top 5 Products by Case Volume:
+     case_product  total_cases  closed_cases  closure_rate
+              GVD         2850          2626          92.1
+           Verify         1028           963          93.7
+              GVW          825           795          96.4
+             Esko          356           345          96.9
+Verify Enterprise          231           229          99.1
+
+📈 Cases by Severity:
+case_severity  total_cases  closed_cases  avg_resolution_days  closure_rate
+       Urgent           32            32                 2.84         100.0
+         High           72            66                 7.07          91.7
+       Medium         4078          3882                 7.63          95.2
+          Low         3159          3063                 2.98          97.0
+
+📈 Top Industries by Support Cases:
+             account_industry  total_cases  unique_accounts  cases_per_account
+              Pharmaceuticals         2393              421                5.7
+       Information Technology         1849               29               63.8
+                     Printing         1154              265                4.4
+     Packaging and Containers         1072              252                4.3
+Advertising & Branding Agency          475               66                7.2
+Household & Personal Products          384               86                4.5
+                        Other          308               56                5.5
+              Medical Devices          275               60                4.6
+
+📈 Cases by Category:
+         case_category  total_cases  percentage
+             Licensing         3847        38.5
+              Software         2204        22.0
+              Hardware          183         1.8
+Server & Configuration           49         0.5
+        Order Services           48         0.5
+    Not a Support Case           34         0.3
+
+📈 Case Status Distribution:
+             case_status  count  percentage
+                  Closed   7043        70.4
+               Duplicate   2015        20.1
+                     New    795         8.0
+     Waiting On Customer     45         0.5
+                 Working     39         0.4
+             Sent_To_Dev     35         0.3
+   Waiting for 3rd Party     10         0.1
+Remote Session Scheduled      9         0.1
+                Assigned      9         0.1
+
+============================================================
+PART 3: DATA VISUALIZATION
+============================================================
+
+ Dashboard saved as 'dashboard.png'
+ Status analysis saved as 'status_analysis.png'
+
+============================================================
+PART 4: BUSINESS INSIGHTS & RECOMMENDATIONS
+============================================================
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                           KEY INSIGHTS                                   │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                          │
+    │  1. HIGH DUPLICATE RATE (20.1% of all cases)                             │
+    │     - Over 2,000 cases are duplicates, indicating inefficiency           │
+    │     - Customers may be resubmitting due to lack of status visibility     │
+    │                                                                          │
+    │  2. LICENSING DOMINATES SUPPORT (60% of defined categories)              │
+    │     - License Activation is the #1 case type (2,963 cases)               │
+    │     - Opportunity to automate license-related processes                  │
+    │                                                                          │
+    │  3. GVD PRODUCT HAS HIGHEST VOLUME (2,850 cases)                         │
+    │     - Good closure rate (92%) but highest absolute volume                │
+    │     - May indicate product complexity or documentation gaps              │
+    │                                                                          │
+    │  4. IT INDUSTRY = EXTREME SUPPORT INTENSITY                              │
+    │     - 63.8 cases per account (10x higher than other industries!)         │
+    │     - Only 29 accounts but 1,849 cases - requires investigation          │
+    │                                                                          │
+    │  5. EFFICIENT URGENT CASE HANDLING                                       │
+    │     - Urgent cases resolved in 2.8 days average                          │
+    │     - Shows effective prioritization system in place                     │
+    │                                                                          │
+    └─────────────────────────────────────────────────────────────────────────┘
+    
+
+    ┌──────────────────────────────────────────────────────────────────────────┐
+    │                     ACTIONABLE RECOMMENDATIONS                           │
+    ├───────────────────────────────────────────────────────────────────────── ┤
+    │                                                                          │
+    │  RECOMMENDATION 1: Implement Self-Service License Portal                 │
+    │  ─────────────────────────────────────────────────────────────────────   │
+    │  • License Activation accounts for 30% of all cases                      │
+    │  • Create automated license activation system                            │
+    │  • Expected impact: Reduce support volume by 25-30%                      │
+    │  • ROI: Lower support costs + faster customer onboarding                 │
+    │                                                                          │
+    │  RECOMMENDATION 2: Deploy Duplicate Detection & Customer Portal          │
+    │  ─────────────────────────────────────────────────────────────────────   │
+    │  • 20% duplicate rate suggests visibility issues                         │
+    │  • Implement: Real-time case status tracking for customers               │
+    │  • Add: AI-powered duplicate detection before case creation              │
+    │  • Expected impact: Reduce duplicates by 80%, improve satisfaction       │
+    │                                                                          │
+    │  RECOMMENDATION 3: Investigate IT industry                               │
+    │  ─────────────────────────────────────────────────────────────────────   │
+    │  • 63.8 cases/account is a huge anomaly                                  │
+    │                                                                          │
+    └──────────────────────────────────────────────────────────────────────────┘
+    
